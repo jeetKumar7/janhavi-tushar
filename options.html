@@ -7,8 +7,18 @@ a.c{display:block;background:#fffdf9;border:1px solid #dcc394;border-radius:10px
 a.c:focus-visible,a.c:hover{outline:2px solid #a9586a;outline-offset:3px}
 .t{display:flex;gap:8px}.t img{width:50%;border-radius:6px;aspect-ratio:195/422;object-fit:cover}
 h2{font-size:20px;font-weight:500;margin:12px 0 2px}span{font-size:14px;color:#7a625a}
-footer{margin-top:34px;font-family:'Cormorant Garamond';font-style:italic;color:#7a625a}</style></head><body>
+footer{margin-top:34px;font-family:'Cormorant Garamond';font-style:italic;color:#7a625a}.mu{max-width:720px;margin:0 auto 34px;background:#fffdf9;border:1px solid #dcc394;border-radius:12px;padding:18px 14px}
+.mu h2{margin:0 0 2px}.mu p{margin:0 0 12px;font-size:14px;color:#7a625a}
+.tr{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;cursor:pointer}
+.tr:has(input:checked){background:#f6e6df}
+.tr input{width:20px;height:20px;accent-color:#a9586a;flex:none}
+.tr .nm{flex:1;text-align:left;font-size:16px}.tr .nm small{color:#7a625a;font-size:13px;margin-left:6px}
+.pl{width:44px;height:44px;border-radius:50%;border:1px solid #b08d57;background:#fff;color:#86652f;font-size:16px;cursor:pointer;flex:none}
+.pl.on{background:#a9586a;color:#fff;border-color:#a9586a}
+.sel{margin-top:10px;font-size:13.5px;color:#7a625a}
+</style></head><body>
 <h1>निमंत्रण डिझाइन पर्याय</h1><p class="s">choose a design · Janhavi &amp; Tushar</p>
+<section class="mu" aria-labelledby="mh"><h2 id="mh">पार्श्वसंगीत निवडा</h2><p>choose the background music · ऐकण्यासाठी ▶ दाबा, निवडलेले संगीत खालील सर्व डिझाइनमध्ये वाजेल</p><label class="tr"><input type="radio" name="m" value="1" checked><span class="nm">सनई (सध्याचे)<small>0:22</small></span><button type="button" class="pl" data-s="music/1.mp3" aria-label="सनई (सध्याचे) ऐका">▶</button></label><label class="tr"><input type="radio" name="m" value="2"><span class="nm">संगीत २<small>0:30</small></span><button type="button" class="pl" data-s="music/2.mp3" aria-label="संगीत २ ऐका">▶</button></label><label class="tr"><input type="radio" name="m" value="3"><span class="nm">संगीत ३<small>0:29</small></span><button type="button" class="pl" data-s="music/3.mp3" aria-label="संगीत ३ ऐका">▶</button></label><label class="tr"><input type="radio" name="m" value="4"><span class="nm">संगीत ४<small>0:54</small></span><button type="button" class="pl" data-s="music/4.mp3" aria-label="संगीत ४ ऐका">▶</button></label><label class="tr"><input type="radio" name="m" value="5"><span class="nm">संगीत ५<small>0:49</small></span><button type="button" class="pl" data-s="music/5.mp3" aria-label="संगीत ५ ऐका">▶</button></label><div class="sel" id="sel" aria-live="polite"></div></section>
 <div class="g">
 <a class="c" href="./"><div class="t"><img src="thumbs/envelope-cover.jpg" alt=""><img src="thumbs/envelope-inside.jpg" alt=""></div><h2>१ · लिफाफा</h2><span>Envelope · full-screen pages</span></a>
 <a class="c" href="scroll.html"><div class="t"><img src="thumbs/scroll-cover.jpg" alt=""><img src="thumbs/scroll-inside.jpg" alt=""></div><h2>२ · राजेशाही पत्रिका</h2><span>Royal scroll · parchment</span></a>
@@ -17,4 +27,16 @@ footer{margin-top:34px;font-family:'Cormorant Garamond';font-style:italic;color:
 <a class="c" href="diya.html"><div class="t"><img src="thumbs/diya-cover.jpg" alt=""><img src="thumbs/diya-inside.jpg" alt=""></div><h2>५ · दीपप्रज्वलन</h2><span>Diya lighting · journey path</span></a>
 <a class="c" href="rangoli.html"><div class="t"><img src="thumbs/rangoli-cover.jpg" alt=""><img src="thumbs/rangoli-inside.jpg" alt=""></div><h2>६ · रांगोळी</h2><span>Rangoli bloom · stacking cards</span></a>
 <a class="c" href="box.html"><div class="t"><img src="thumbs/box-cover.jpg" alt=""><img src="thumbs/box-inside.jpg" alt=""></div><h2>७ · शगुन बॉक्स</h2><span>Gift box · bento tiles</span></a>
-</div><footer>crafted by Phronix</footer></body></html>
+</div><footer>crafted by Phronix</footer><audio id="pv" preload="none"></audio><script>{
+const pv=document.getElementById('pv');let cur=null;
+document.querySelectorAll('.pl').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
+ if(cur===b&&!pv.paused){pv.pause();b.classList.remove('on');b.textContent='▶';return}
+ document.querySelectorAll('.pl').forEach(x=>{x.classList.remove('on');x.textContent='▶'});pv.src=b.dataset.s;pv.play();b.classList.add('on');b.textContent='❚❚';cur=b;
+ b.closest('label').querySelector('input').checked=true;upd()}));
+pv.addEventListener('ended',()=>{if(cur){cur.classList.remove('on');cur.textContent='▶'}});
+const links=[...document.querySelectorAll('a.c')];links.forEach(a=>a.dataset.base=a.getAttribute('href'));
+function upd(){const m=document.querySelector('input[name=m]:checked').value;
+ links.forEach(a=>{const b=a.dataset.base;a.href=m==='1'?b:(b==='./'?'./?m='+m:b+'?m='+m)});
+ document.getElementById('sel').textContent='निवडलेले: '+document.querySelector('input[name=m]:checked').closest('label').querySelector('.nm').firstChild.textContent+(m==='1'?'':' · लिंकमध्ये ?m='+m+' जोडले आहे')}
+document.querySelectorAll('input[name=m]').forEach(r=>r.addEventListener('change',upd));upd();
+}</script></body></html>
