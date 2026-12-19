@@ -109,7 +109,7 @@ main.show{opacity:1}
 .wmk b{display:block;font-style:normal;letter-spacing:2.5px;font-size:12px;color:var(--gold3)}
 .hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;font-size:13px;color:var(--soft);background:rgba(255,250,248,.9);border:1px solid var(--gold2);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
 .hint.on{opacity:1}
-/* trio3 */.s1 .trio{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr;gap:3px;background:var(--gold2,#dcc394)}.s1 .trio img{position:static!important;width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transform:none!important}.s1 .trio img:first-child{grid-column:1/-1;object-position:50% 26%}</style>
+/* trio3 */.s1{overflow:hidden;max-width:100%}.s1 .trio{position:absolute;inset:0;width:100%;height:100%;max-width:100%;min-width:0;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:3px;background:var(--gold2,#dcc394)}.s1 .trio img{position:static!important;min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:50% 22%;display:block;transform:none!important}.s1 .trio img:first-child{grid-column:1/-1;object-position:50% 26%}</style>
 </head>
 <body class="locked">
 <div id="cover" aria-label="रांगोळी स्पर्श करून निमंत्रण उघडा">

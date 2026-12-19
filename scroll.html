@@ -120,7 +120,7 @@ details .in{padding:4px 4px 18px;font-size:15px;line-height:2}
 .note b{font-weight:400;color:var(--ink)}
 .wmk{display:inline-block;margin-top:24px;font-family:'Cormorant Garamond';font-style:italic;font-size:14px;color:var(--soft);text-decoration:none}
 .wmk b{display:block;font-style:normal;font-weight:500;letter-spacing:2.5px;font-size:12px;color:var(--gold3)}
-/* trio3 */.medal{width:264px!important;height:316px!important}.medal .trio{width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #fcf7ec;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr;gap:3px;background:#fcf7ec}.medal .trio img{width:100%;height:100%;border-radius:0!important;border:0!important;object-fit:cover;object-position:50% 22%;display:block}.medal .trio img:first-child{grid-column:1/-1;object-position:50% 26%}</style>
+/* trio3 */.medal{width:min(76vw,264px)!important;height:auto!important;aspect-ratio:5/6}.medal .trio{width:100%;height:100%;max-width:100%;min-width:0;min-height:0;border-radius:50%;overflow:hidden;border:4px solid #fcf7ec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr);gap:3px;background:#fcf7ec}.medal .trio img{min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;border-radius:0!important;border:0!important;object-fit:cover;object-position:50% 22%;display:block}.medal .trio img:first-child{grid-column:1/-1;object-position:50% 26%}</style>
 </head>
 <body class="locked">
 <div id="cover" aria-label="निमंत्रण उघडा">
