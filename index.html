@@ -112,11 +112,11 @@ main.show{opacity:1}
 .idx{display:grid;gap:26px}
 .grp h4{display:flex;align-items:center;gap:10px;font-family:'Noto Serif Devanagari';font-weight:500;font-size:18px;color:var(--acc);margin-bottom:8px}
 .grp h4:after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 25%,transparent)}
-.grp .list,.grp .g2{font-size:14.5px;line-height:1.95;columns:2;column-gap:14px}
+.grp .list,.grp .g2{font-size:14.5px;line-height:1.95;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;columns:auto}.grp .list .last{grid-column:1/-1}
 .grp .g2{display:block}
 .grp .g2 span{display:block;break-inside:avoid}
 .grp .list li{break-inside:avoid}
-.grp .one{columns:1}
+.grp .one{display:block!important}
 .chips{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14.5px;line-height:1.95}
 .box{margin-top:16px;padding:12px 14px;border-left:3px solid var(--acc);background:#fff;font-family:'Noto Serif Devanagari';font-size:16px;line-height:1.6}
 .end{padding:50px 22px 60px;text-align:center}
